@@ -224,5 +224,10 @@ exports/*
 !exports/.gitkeep
 tmp/
 flask.log*
+
+# Python-колёса для статической сборки GitHub Pages (pages/wheels).
+# Общее правило wheels/ выше их игнорирует, поэтому явно возвращаем каталог.
+!pages/wheels/
+!pages/wheels/*.whl
 *.pdf
 *.xlsx

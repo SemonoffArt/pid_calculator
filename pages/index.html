@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ПИД-калькулятор — расчёт PID-регулятора по данным процесса</title>
+  <meta name="description" content="ПИД-калькулятор: идентификация FOPDT/IPDT-модели по CSV, расчёт коэффициентов PID 11 методами, симуляция замкнутой системы и оценка качества регулирования. Работает прямо в браузере.">
+  <meta name="theme-color" content="#2c3e50">
+  <link rel="icon" href="./static/images/favicon.ico">
+  <link rel="shortcut icon" href="./static/images/favicon.ico">
+  <link rel="stylesheet" href="./static/vendor/bootstrap/5.3.3/bootstrap.min.css">
+  <link rel="stylesheet" href="./static/vendor/bootstrap-icons/1.11.3/bootstrap-icons.min.css">
+  <link rel="stylesheet" href="./static/css/style.css">
+  <link rel="stylesheet" href="./pages.css">
+</head>
+<body class="pid-pages">
+  <!-- Сюда runtime вставляет HTML, отрендеренный оригинальным Flask-приложением. -->
+  <div id="app-root" hidden></div>
+
+  <!-- Заставка загрузки Pyodide / индикатор длительных операций. -->
+  <div id="boot-screen" class="boot-screen" data-mode="boot" role="status" aria-live="polite">
+    <div class="boot-card">
+      <div class="boot-logo-wrap">
+        <img src="./static/images/manky.png" alt="Обезьянка за ноутбуком" width="76" height="76">
+      </div>
+      <div class="boot-kicker">PID CALCULATOR&nbsp;·&nbsp;GITHUB PAGES</div>
+      <h1 class="boot-title">ПИД-калькулятор</h1>
+      <p class="boot-lead">
+        Идентификация объекта, расчёт коэффициентов ПИД-регулятора и симуляция
+        замкнутой системы — прямо в браузере.
+      </p>
+      <div class="boot-progress is-determinate" id="boot-progress" role="progressbar"
+           aria-label="Загрузка приложения" aria-valuemin="0" aria-valuemax="100" aria-valuenow="4">
+        <div class="boot-progress-bar" id="boot-bar" style="width: 4%"></div>
+      </div>
+      <p class="boot-status" id="boot-status">Запускаем приложение…</p>
+      <details class="boot-details" id="boot-details" hidden>
+        <summary>Технические подробности</summary>
+        <pre id="boot-log"></pre>
+      </details>
+      <div class="boot-actions">
+        <button type="button" id="boot-retry" class="btn btn-primary" hidden>Перезагрузить страницу</button>
+      </div>
+      <p class="boot-foot">
+        Первый запуск занимает около 15–30 секунд: браузер загружает Python
+        и научные библиотеки. CSV-файлы и результаты расчётов не покидают ваше устройство.
+      </p>
+      <div class="boot-privacy">
+        <i class="bi bi-shield-lock"></i>
+        Локальные вычисления в WebAssembly&nbsp;·&nbsp;Flask + Pyodide
+      </div>
+    </div>
+  </div>
+
+  <noscript>
+    <div style="max-width:640px;margin:16px auto;padding:24px;background:#fff;border-radius:12px;">
+      Для работы ПИД-калькулятора включите JavaScript в браузере.
+    </div>
+  </noscript>
+
+  <!-- Библиотеки интерфейса — те же локальные версии, что и в Flask-приложении. -->
+  <script src="./static/vendor/jquery/3.7.1/jquery.min.js"></script>
+  <script src="./static/vendor/bootstrap/5.3.3/bootstrap.bundle.min.js"></script>
+  <script src="./static/vendor/plotly/2.35.2/plotly.min.js"></script>
+  <script>
+    window.MathJax = {
+      tex: {
+        inlineMath: [['\\(', '\\)']],
+        displayMath: [['\\[', '\\]']],
+        processEscapes: true,
+      },
+      options: { skipHtmlTags: ['script', 'noscript', 'style', 'textarea', 'pre', 'code'] },
+    };
+  </script>
+  <script id="MathJax-script" async src="./static/vendor/mathjax/3.2.2/tex-svg.js"></script>
+  <script>
+    // Флаг до загрузки main.js: статический runtime сам инициализирует
+    // обработчики после каждой отрисовки страницы.
+    window.PID_PAGES_RUNTIME = true;
+  </script>
+  <script src="./static/js/main.js"></script>
+  <script src="./config.js"></script>
+  <script src="./runtime.js"></script>
+</body>
+</html>

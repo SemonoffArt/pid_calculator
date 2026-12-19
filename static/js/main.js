@@ -1071,7 +1071,11 @@ const PIDApp = (() => {
     }
   }
 
-  $(() => {
+  // Инициализация обработчиков текущей страницы. В обычном Flask-приложении
+  // вызывается автоматически после загрузки DOM. Статическая версия для
+  // GitHub Pages (Pyodide) вызывает initPage() сама после каждой отрисовки
+  // страницы, поскольку навигация происходит без перезагрузки документа.
+  function initPage() {
     // Показ поля λ только для IMC, τc — только для SIMC
     $("#method").on("change", () => {
       const m = $("#method").val();
@@ -1217,7 +1221,11 @@ const PIDApp = (() => {
         deleteModelSaved($(this).data("del"));
       });
     }
-  });
+  }
 
-  return { recalculate, loadAssessment };
+  if (!window.PID_PAGES_RUNTIME) {
+    $(initPage);
+  }
+
+  return { recalculate, loadAssessment, initPage };
 })();

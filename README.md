@@ -7,10 +7,16 @@
 </p>
 
 <p align="center">
-  <img src="https://img.shields.io/badge/version-1.0.0-blue" alt="Version">
+  <img src="https://img.shields.io/badge/version-1.3.0-blue" alt="Version">
   <img src="https://img.shields.io/badge/python-3.10+-green" alt="Python">
   <img src="https://img.shields.io/badge/license-MIT-brightgreen" alt="License">
   <img src="https://img.shields.io/badge/flask-3.0-red" alt="Flask">
+</p>
+
+<p align="center">
+  <a href="https://semonoffart.github.io/pid_calculator/">
+    <img src="https://img.shields.io/badge/▶_Открыть_онлайн-версию-GitHub_Pages-18bc9c?style=for-the-badge" alt="Открыть онлайн-версию на GitHub Pages">
+  </a>
 </p>
 
 <p align="center">
@@ -24,6 +30,40 @@
 **PID Calculator** — это веб-приложение для автоматической идентификации процесса и подбора коэффициентов PID-регулятора (Kp, Ti, Td) по загруженным данным из CSV-файлов.
 
 Приложение определяет **FOPDT-модель** (First Order Plus Dead Time) или **IPDT-модель** (Integrating Process with Dead Time — интегрирующее звено с запаздыванием) процесса и рассчитывает оптимальные параметры регулятора **11 методами** настройки, симулирует замкнутую систему и позволяет сравнить результаты всех методов в одном месте.
+
+## Онлайн-версия на GitHub Pages
+
+**Демо: [semonoffart.github.io/pid_calculator](https://semonoffart.github.io/pid_calculator/)**
+
+Проект опубликован на GitHub Pages как полнофункциональная клиентская версия:
+оригинальное Flask-приложение целиком выполняется в браузере с помощью
+[Pyodide](https://pyodide.org/) (Python в WebAssembly). Исходники, шаблоны, API
+и отчёты не переписывались — статическая оболочка передаёт HTTP-запросы
+штатному Flask test client внутри вкладки.
+
+- **Данные не покидают устройство.** CSV обрабатывается локально: файлы не
+  загружаются ни на GitHub, ни на сторонний сервер.
+- **Первый запуск занимает 15–30 секунд.** Браузер загружает среду Python и
+  научные библиотеки (NumPy, SciPy, Pandas) с CDN jsDelivr; для первой загрузки
+  нужен доступ в интернет. Колёса Flask, ReportLab и OpenPyXL отдаются с самого
+  сайта GitHub Pages.
+- **Экспорт PDF** работает: Matplotlib и ReportLab подгружаются по требованию
+  при первом нажатии «Экспорт PDF». Кнопка «Экспорт Excel», как и в локальной
+  версии, остаётся неактивной.
+- **Локальный запуск** остаётся полностью офлайн-вариантом: см. раздел
+  «Установка и запуск» ниже.
+
+Сборка статической версии:
+
+```bash
+python scripts/build_pages.py --out site --base-path /pid_calculator/
+```
+
+Скрипт собирает `site/` из `pages/` (оболочка, runtime, Python-адаптер и
+чистые колёса), `static/`, `templates/`, `core/`, `reports/` и исходников
+Flask. Автоматическая публикация выполняется workflow
+`.github/workflows/pages.yml` при каждом пуше в `main` (GitHub Pages → Source:
+GitHub Actions).
 
 ## Возможности
 
@@ -130,8 +170,17 @@ pid_calculator/
 │   └── excel_report.py     # Excel-отчёты
 ├── templates/              # Jinja2 шаблоны HTML
 ├── static/                 # CSS, JS, изображения
+├── pages/                  # Оболочка и runtime версии для GitHub Pages
+│   ├── index.html          # Заставка загрузки Pyodide
+│   ├── runtime.js          # Загрузка Python, мост Flask ↔ браузер, роутинг
+│   ├── py_adapter.py       # Flask test client внутри Pyodide
+│   ├── pages.css           # Оформление загрузочного экрана
+│   └── wheels/             # Чистые Python-колёса Flask/ReportLab/OpenPyXL
 ├── scripts/                # Утилиты и тесты
+│   ├── build_pages.py      # Сборка статического сайта для GitHub Pages
 ├── sample_data/            # Тестовые CSV-файлы
+├── .github/workflows/      # CI/CD
+│   └── pages.yml           # Сборка и деплой на GitHub Pages
 ├── pyproject.toml          # Метаданные проекта (PEP 621)
 └── requirements.txt        # Зависимости pip
 ```

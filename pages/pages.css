@@ -1,0 +1,308 @@
+/* Оформление статической оболочки GitHub Pages (заставка, оверлей, ошибки). */
+
+[hidden] {
+  display: none !important;
+}
+
+/* app-root не создаёт лишнего блока: nav/main/footer остаются прямыми
+   участниками flex-раскладки body, как в оригинальном Flask-приложении. */
+.pid-pages #app-root {
+  display: contents;
+}
+
+.boot-screen {
+  position: fixed;
+  inset: 0;
+  z-index: 3000;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 24px 16px;
+  overflow-y: auto;
+  background:
+    radial-gradient(1000px 520px at 12% 8%, rgba(24, 188, 156, 0.18), transparent 65%),
+    radial-gradient(900px 500px at 92% 92%, rgba(44, 62, 80, 0.20), transparent 65%),
+    linear-gradient(135deg, #dae4e9 0%, #c9d8df 25%, #e2ebf0 50%, #d2dee5 75%, #c7d7e0 100%);
+}
+
+.boot-card {
+  position: relative;
+  width: min(620px, 100%);
+  padding: 36px 42px 30px;
+  text-align: center;
+  background: rgba(255, 255, 255, 0.94);
+  border: 1px solid rgba(44, 62, 80, 0.08);
+  border-radius: 20px;
+  box-shadow:
+    0 26px 70px rgba(31, 55, 69, 0.22),
+    0 4px 14px rgba(31, 55, 69, 0.08);
+  backdrop-filter: blur(8px);
+  animation: boot-card-in 0.35s ease-out both;
+}
+
+@keyframes boot-card-in {
+  from { opacity: 0; transform: translateY(10px) scale(0.985); }
+  to { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+.boot-logo-wrap {
+  width: 92px;
+  height: 92px;
+  margin: 0 auto 14px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 24px;
+  background: linear-gradient(145deg, #eef8f5, #d9f1eb);
+  box-shadow: inset 0 0 0 1px rgba(24, 188, 156, 0.2), 0 10px 24px rgba(24, 156, 130, 0.16);
+}
+
+.boot-logo-wrap img {
+  display: block;
+  width: 76px;
+  height: 76px;
+  object-fit: contain;
+}
+
+.boot-kicker {
+  margin-bottom: 8px;
+  color: #149f82;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+}
+
+.boot-title {
+  margin: 0 0 8px;
+  color: #213645;
+  font-size: 30px;
+  font-weight: 750;
+  letter-spacing: -0.02em;
+}
+
+.boot-lead {
+  max-width: 500px;
+  margin: 0 auto 22px;
+  color: #526675;
+  font-size: 15px;
+  line-height: 1.55;
+}
+
+.boot-progress {
+  position: relative;
+  height: 8px;
+  margin: 0 auto 12px;
+  overflow: hidden;
+  background: #e4edf1;
+  border-radius: 999px;
+}
+
+.boot-progress-bar {
+  height: 100%;
+  width: 0;
+  background: linear-gradient(90deg, #149f82, #18bc9c 55%, #4fd6bb);
+  border-radius: inherit;
+  transition: width 0.35s ease;
+}
+
+.boot-progress.is-indeterminate .boot-progress-bar {
+  width: 38% !important;
+  animation: boot-indeterminate 1.15s ease-in-out infinite;
+}
+
+@keyframes boot-indeterminate {
+  0% { transform: translateX(-110%); }
+  100% { transform: translateX(310%); }
+}
+
+.boot-progress.is-hidden {
+  display: none;
+}
+
+.boot-status {
+  min-height: 22px;
+  margin: 0 0 16px;
+  color: #34495e;
+  font-size: 14px;
+  font-weight: 500;
+}
+
+.boot-foot {
+  margin: 18px auto 0;
+  max-width: 470px;
+  color: #6b7f8d;
+  font-size: 12px;
+  line-height: 1.55;
+}
+
+.boot-privacy {
+  margin-top: 12px;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 12px;
+  color: #34695d;
+  font-size: 11.5px;
+  font-weight: 600;
+  background: #eef8f5;
+  border: 1px solid #d4eee8;
+  border-radius: 999px;
+}
+
+.boot-privacy i {
+  color: #149f82;
+  font-size: 13px;
+}
+
+.boot-details {
+  margin: 6px 0 16px;
+  text-align: left;
+  font-size: 12px;
+  color: #526675;
+}
+
+.boot-details summary {
+  cursor: pointer;
+  text-align: center;
+  font-weight: 600;
+  color: #40586a;
+}
+
+.boot-details pre {
+  max-height: 200px;
+  margin: 10px 0 0;
+  padding: 12px;
+  overflow: auto;
+  color: #5c2434;
+  background: #fff4f5;
+  border: 1px solid #f2ccd2;
+  border-radius: 8px;
+  font-size: 11px;
+  line-height: 1.45;
+  white-space: pre-wrap;
+  word-break: break-word;
+}
+
+.boot-actions {
+  margin-top: 4px;
+}
+
+.boot-actions .btn {
+  min-width: 190px;
+}
+
+/* ---------- Режим «выполняется операция»: страница видна под оверлеем ---------- */
+.boot-screen[data-mode="busy"] {
+  background: rgba(219, 230, 235, 0.80);
+  backdrop-filter: blur(5px);
+  -webkit-backdrop-filter: blur(5px);
+}
+
+.boot-screen[data-mode="busy"] .boot-card {
+  width: min(470px, 100%);
+  padding: 24px 32px 22px;
+  border-radius: 16px;
+  box-shadow: 0 18px 55px rgba(31, 55, 69, 0.22);
+}
+
+.boot-screen[data-mode="busy"] .boot-logo-wrap {
+  width: 62px;
+  height: 62px;
+  margin-bottom: 10px;
+  border-radius: 18px;
+}
+
+.boot-screen[data-mode="busy"] .boot-logo-wrap img {
+  width: 52px;
+  height: 52px;
+}
+
+.boot-screen[data-mode="busy"] .boot-kicker,
+.boot-screen[data-mode="busy"] .boot-lead,
+.boot-screen[data-mode="busy"] .boot-foot,
+.boot-screen[data-mode="busy"] .boot-privacy {
+  display: none;
+}
+
+.boot-screen[data-mode="busy"] .boot-title {
+  margin-bottom: 16px;
+  font-size: 24px;
+}
+
+.boot-screen[data-mode="busy"] .boot-progress {
+  margin-bottom: 14px;
+}
+
+.boot-screen[data-mode="busy"] .boot-status {
+  margin-bottom: 2px;
+}
+
+/* ------------------------------- Режим ошибки ------------------------------- */
+.boot-screen[data-mode="error"] {
+  background:
+    radial-gradient(800px 420px at 15% 10%, rgba(231, 76, 60, 0.12), transparent 65%),
+    linear-gradient(135deg, #dae4e9 0%, #c9d8df 25%, #e2ebf0 50%, #d2dee5 75%, #c7d7e0 100%);
+}
+
+.boot-screen[data-mode="error"] .boot-card {
+  width: min(680px, 100%);
+  padding-top: 30px;
+}
+
+.boot-screen[data-mode="error"] .boot-logo-wrap {
+  width: 68px;
+  height: 68px;
+  margin-bottom: 10px;
+}
+
+.boot-screen[data-mode="error"] .boot-logo-wrap img {
+  width: 58px;
+  height: 58px;
+}
+
+.boot-screen[data-mode="error"] .boot-lead,
+.boot-screen[data-mode="error"] .boot-foot,
+.boot-screen[data-mode="error"] .boot-privacy {
+  display: none;
+}
+
+.boot-screen[data-mode="error"] .boot-title {
+  font-size: 25px;
+}
+
+.boot-screen[data-mode="error"] .boot-status {
+  margin-bottom: 10px;
+  color: #a43931;
+  font-weight: 650;
+}
+
+@media (max-width: 640px) {
+  .boot-screen {
+    align-items: flex-start;
+    padding-top: 28px;
+  }
+
+  .boot-card {
+    padding: 28px 22px 24px;
+    border-radius: 16px;
+  }
+
+  .boot-title {
+    font-size: 25px;
+  }
+
+  .boot-lead {
+    font-size: 14px;
+  }
+
+  .boot-screen[data-mode="busy"] .boot-card {
+    margin-top: 18vh;
+    padding: 22px 20px 18px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .boot-card { animation: none; }
+  .boot-progress-bar { transition: none; }
+  .boot-progress.is-indeterminate .boot-progress-bar { animation-duration: 2.4s; }
+}
