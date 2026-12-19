@@ -437,6 +437,7 @@
 
     const titleEl = doc.querySelector("title");
     const title = titleEl ? titleEl.textContent : "ПИД-калькулятор";
+    const finalRoute = normalizeRoute(resp.final_url || requestedRoute);
 
     disposePageEnhancements();
 
@@ -448,6 +449,22 @@
     document.title = title;
     appRoot.innerHTML = doc.body.innerHTML;
     appRoot.hidden = false;
+
+    // В онлайн-версии инструкция содержит и локальные адреса АСУТП. Добавляем
+    // пояснение, что для работы демо они не нужны.
+    if (finalRoute.split("?")[0] === "/manual") {
+      const main = appRoot.querySelector("main");
+      if (main) {
+        const note = document.createElement("div");
+        note.className = "alert alert-info small";
+        note.setAttribute("role", "note");
+        note.innerHTML = "<b>Онлайн-версия на GitHub Pages.</b> Адреса, служба "
+          + "Windows и пути к файлам ниже относятся к локальному развёртыванию "
+          + "в АСУТП; для работы демо они не нужны — все расчёты выполняются "
+          + "в вашем браузере.";
+        main.insertBefore(note, main.firstElementChild);
+      }
+    }
 
     // Inline-скрипты страницы: регистрируют $(function(){...}) и выставляют
     // window.PAGE / window.MANUAL_MODE. Выполняем их до ручной инициализации,
@@ -463,7 +480,6 @@
     }
     PIDApp.initPage();
 
-    const finalRoute = normalizeRoute(resp.final_url || requestedRoute);
     applyHistory(finalRoute, opts || { history: "push" });
     state.currentRoute = finalRoute;
     state.pendingRoute = null;
