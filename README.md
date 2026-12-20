@@ -20,7 +20,9 @@
 </p>
 
 <p align="center">
-  <img src="static/images/screen_app_02.png" alt="PID Calculator" width="100%">
+  <a href="https://semonoffart.github.io/pid_calculator/">
+    <img src="static/images/screen_app_02.png" alt="PID Calculator — открыть демонстрацию" width="100%">
+  </a>
 </p>
 
 ---
@@ -31,15 +33,23 @@
 
 Приложение определяет **FOPDT-модель** (First Order Plus Dead Time) или **IPDT-модель** (Integrating Process with Dead Time — интегрирующее звено с запаздыванием) процесса и рассчитывает оптимальные параметры регулятора **11 методами** настройки, симулирует замкнутую систему и позволяет сравнить результаты всех методов в одном месте.
 
-## Онлайн-версия на GitHub Pages
+> **🔗 Демонстрация:** [https://semonoffart.github.io/pid_calculator/](https://semonoffart.github.io/pid_calculator/)
+>
+> Полнофункциональная версия работает прямо в браузере — установка не требуется.
 
-**Демо: [semonoffart.github.io/pid_calculator](https://semonoffart.github.io/pid_calculator/)**
+## Демонстрация на GitHub Pages
+
+**Открыть демо: [semonoffart.github.io/pid_calculator](https://semonoffart.github.io/pid_calculator/)**
 
 Проект опубликован на GitHub Pages как полнофункциональная клиентская версия:
 оригинальное Flask-приложение целиком выполняется в браузере с помощью
 [Pyodide](https://pyodide.org/) (Python в WebAssembly). Исходники, шаблоны, API
 и отчёты не переписывались — статическая оболочка передаёт HTTP-запросы
 штатному Flask test client внутри вкладки.
+
+В демо можно загрузить свой CSV или один из файлов из `sample_data/`, выбрать
+модель и метод настройки, посмотреть графики и таблицы, оценить регулирование
+и экспортировать PDF-отчёт.
 
 - **Данные не покидают устройство.** CSV обрабатывается локально: файлы не
   загружаются ни на GitHub, ни на сторонний сервер.
@@ -99,7 +109,12 @@ GitHub Actions).
 - jQuery — AJAX-запросы
 - MathJax — отображение формул
 
-Все фронтенд-библиотеки подключены локально из `static/vendor/` — приложение полностью работает без доступа к интернету (офлайн).
+Все фронтенд-библиотеки подключены локально из `static/vendor/` — локальная
+версия полностью работает без доступа к интернету (офлайн).
+
+### Деплой
+- **GitHub Actions + GitHub Pages** — автоматическая сборка и публикация
+  статической версии с Pyodide (workflow `.github/workflows/pages.yml`)
 
 ## Установка и запуск
 
@@ -111,7 +126,7 @@ GitHub Actions).
 ### Вариант A — uv (рекомендуется)
 
 ```bash
-git clone https://github.com/your-username/pid_calculator.git
+git clone https://github.com/SemonoffArt/pid_calculator.git
 cd pid_calculator
 uv sync
 uv run app.py
@@ -120,7 +135,7 @@ uv run app.py
 ### Вариант B — pip
 
 ```bash
-git clone https://github.com/your-username/pid_calculator.git
+git clone https://github.com/SemonoffArt/pid_calculator.git
 cd pid_calculator
 python -m venv .venv
 .\.venv\Scripts\Activate    # Windows
@@ -186,6 +201,8 @@ pid_calculator/
 ```
 
 ## Как использовать
+
+**Быстрый старт без установки:** откройте [онлайн-демо](https://semonoffart.github.io/pid_calculator/), загрузите CSV из `sample_data/` и нажмите «Загрузить и рассчитать» (первый запуск занимает 15–30 секунд).
 
 1. **Загрузите CSV-файл** с данными процесса (PV, SP, CV)
 2. Настройте параметры предобработки (интерполяция, фильтрация)
