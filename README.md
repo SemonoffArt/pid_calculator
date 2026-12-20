@@ -15,7 +15,7 @@
 
 <p align="center">
   <a href="https://semonoffart.github.io/pid_calculator/">
-    <img src="https://img.shields.io/badge/▶_Открыть_онлайн-версию-GitHub_Pages-18bc9c?style=for-the-badge" alt="Открыть онлайн-версию на GitHub Pages">
+    <img src="https://img.shields.io/badge/Live_Demo-GitHub_Pages-18bc9c?style=for-the-badge" alt="Live Demo — GitHub Pages">
   </a>
 </p>
 
